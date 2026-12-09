@@ -1,5 +1,4 @@
 import os
-import torch
 from flask import Flask, render_template, request, redirect, url_for, send_from_directory
 from flask_wtf import FlaskForm
 from flask_bootstrap import Bootstrap
@@ -10,11 +9,10 @@ from PIL import Image
 from torchvision import transforms
 import io
 import torch 
-
-
 import torch
 import gc
-import os
+
+
 os.environ["OMP_NUM_THREADS"] = "1"
 os.environ["MKL_NUM_THREADS"] = "1"
 torch.set_num_threads(1)
@@ -51,15 +49,6 @@ class UploadForm(FlaskForm):
     style_path = HiddenField()
     alpha = FloatField('Alpha', default=1.0)
     submit = SubmitField('Transfer Style')
-
-if torch.cuda.is_available():
-    device = torch.device("cuda")
-elif torch.backends.mps.is_available():
-    device = torch.device("mps")
-else:
-    device = torch.device("cpu")
-    
-
 
 encoder = VGGEncoder('vgg_normalised.pth').to(device)
 decoder = Decoder().to(device)
@@ -179,3 +168,4 @@ if __name__ == '__main__':
         port=int(os.environ.get('PORT', 5000)),
         debug=False
     )
+    
